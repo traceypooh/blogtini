@@ -64,11 +64,18 @@ await new Promise((resolve) => (document.documentElement.hasAttribute('data-blog
 
 
 ## How a site finds its posts
-A static host won't list its files, so the browser builds a post list (cached daily) from the first of:
+A static host won't list its files, so the browser builds a post list (cached daily) from the first of
+(code: `js/posts.js`):
 1. `index.xml` -- from the [build](#build-optional): feed + sitemap + search index, in one request
 2. `index.txt` -- a plain list, one post per line, eg: `find . -name index.html > index.txt` (or hand-edit it)
 3. `sitemap.xml`
-4. else: just the pages you've opened -- the cache grows as you browse.  Search, recent posts, tags & prev/next
+4. a crawl: your homepage's links (& your `config.yml` menu's) to your own site -- each file w/ front matter is a
+   post or page -- then *their* links.  Through pages (eg: docs/ => docs/setup/), 2 levels deep
+   (`discover_depth:` in `config.yml`; `0` for none) -- a post's links, as far as they go.
+   So w/o any list: link your newest post from your homepage, & end each post w/ a link to the one before it,
+   eg: `Before this: [My first post](../2026-01-first-post/)` -- & every post is found.  (Search engines w/o
+   the build follow those links too.)  (2026-11-28)
+5. else: just the pages you've opened -- the cache grows as you browse.  Search, recent posts, tags & prev/next
    still work, w/ what that visitor's seen -- so a one-post try-out shows every feature.  (Crawlers start fresh on
    every page, so they need the build or an `index.txt`.)
 

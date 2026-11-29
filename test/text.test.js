@@ -2,7 +2,7 @@
 import { assert, assertEquals, assertMatch, assertNotMatch } from 'https://esm.archive.org/jsr/@std/assert@1'
 import {
   markdown_parse, markdown_to_html, summarize_markdown, friendly_truncate,
-  homepage_markdown, vrsort, SKIP_DIRS,
+  homepage_markdown, vrsort, SKIP_DIRS, has_front_matter, page_links,
 } from '../js/text.js'
 
 
@@ -107,4 +107,29 @@ Deno.test('vrsort: by value, biggest first', () => {
 Deno.test('SKIP_DIRS: dirs that are never posts', () => {
   for (const dir of ['theme', 'js', 'img', 'test', 'research', 'preview'])
     assert(SKIP_DIRS.has(dir), dir)
+})
+
+Deno.test('has_front_matter: `---` on the top line -- or the 2nd, after an html line', () => {
+  assert(has_front_matter('---\ntitle: x\n---\nhi'))
+  assert(has_front_matter('<!DOCTYPE html><title>x</title>\n---\ntitle: x\n---\nhi'))
+  assert(!has_front_matter('<!DOCTYPE html>\n<html>\n<body>hi</body>'))
+  assert(!has_front_matter('# just markdown'))
+  assert(!has_front_matter(null))
+})
+
+Deno.test('page_links: a page\'s links to this site\'s posts & pages -- full urls, de-duped', () => {
+  const top = 'https://example.com/blog/'
+  const page = `
+[pie](2026-01-pie/) [pie again](./2026-01-pie/index.html) [cake](https://example.com/blog/2026-02-cake)
+<a href="about/">About</a> <a href='notes.md'>notes</a>
+[tags](?tags/pie) [top](#top) [home](./) [mail](mailto:me@example.com) [elsewhere](https://other.com/x/)
+[up & out](../other/) ![a picture](img/pie.jpg) [a pdf](files/menu.pdf) [theme](theme/x/) [draft](_drafts/x/)
+`
+  assertEquals(page_links(page, top, top), [
+    'https://example.com/blog/2026-01-pie/', 'https://example.com/blog/2026-02-cake/',
+    'https://example.com/blog/about/', 'https://example.com/blog/notes.md',
+  ])
+  // relative links are from the page they're on
+  assertEquals(page_links('[cake](../2026-02-cake/)', `${top}2026-01-pie/`, top),
+               ['https://example.com/blog/2026-02-cake/'])
 })

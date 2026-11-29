@@ -9,18 +9,6 @@
   cache the list ~1h keyed by OWNER/REPO (sites on one `*.github.io` origin share localStorage), read
   `x-ratelimit-remaining`, & on `403`/`429` wait for `x-ratelimit-reset`.
   GitLab's is similar: `gitlab.com/api/v4/projects/OWNER%2FREPO/repository/tree?per_page=100`.
-- **Crawl local links**: a homepage that links to its posts already *is* a sitemap -- fetch it, follow its local
-  links (a level or two), read each one's front matter.  So the docs could say "list your posts on your homepage".
-- Use one or the other, never both (merging the lists is where duplicates & url normalizing get messy).
-
-## Homepage post list for no-JS readers
-The build could bake a plain markdown list of every post into the homepage, between markers -- the client skips
-it when it renders the real list, & w/o a build a hand-written one is what a crawl would follow:
-```markdown
-<!-- bt:index -->
-- [Blogtini Turns One!](2025-02-blogtini-turns-one/index.html) 2025-02-14
-<!-- /bt:index -->
-```
 
 ## Combo sites: you + your friends, one page
 Interleave several people's posts, newest first, w/ one shared tag cloud & search (like old "Planet" sites).

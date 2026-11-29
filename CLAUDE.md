@@ -15,9 +15,11 @@ one shared theme JS "paints" it.  **No build step is required; an optional build
   THEMES.md has the real contract.
 
 ## Map
-- `index.js` -- the core: finds & parses posts, caches them (localStorage, daily), writes `<bt-body>`, loads the theme.
+- `index.js` -- the core: config, writes `<bt-body>`, loads the theme (posts come from `js/posts.js`).
   Its exports are the theme api (`cfg`, `state`, `url2post`, `all_posts`, `reveal`, `THEMES`, ...)
-- `js/` -- search (lunr), text helpers, a tiny DOM for Deno
+- `js/posts.js` -- finds & loads the posts (index.xml, index.txt, sitemap.xml, a crawl) & the cache.
+  It & index.js import each other: fine, as posts.js only defines functions -- keep its top level free of index.js values
+- `js/` -- also: search (lunr), text helpers (pure: Deno unit-tested), a tiny DOM for Deno
 - `test/` -- tests (`deno task test`, `deno task test:themes`, `deno task test:cls`), on a tiny site: `test/fixtures/site/`.
   `research/` -- R&D experiments & findings (not tests)
 - `theme/<name>/index.js` (+ `index.css`) -- 15 themes.  `future-imperfect` (default) & `grid`: lit, shadow DOM.

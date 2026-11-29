@@ -222,7 +222,71 @@ function homepage_markdown(text) {
 }
 
 
+/** Returns a date's UTC day, eg: '2026-11-28' */
+function date2ymd(date) {
+  return [
+    date.getUTCFullYear(),
+    `${1 + date.getUTCMonth()}`.padStart(2, '0'),
+    `${date.getUTCDate()}`.padStart(2, '0'),
+  ].join('-')
+}
+
+
+/**
+ * Is this file a post or page?  Its front matter starts (`---`) on its top line -- or on its 2nd, after one
+ * html line (eg: the build's head line).  (2026-11-28)
+ */
+function has_front_matter(text) {
+  const [a = '', b = ''] = (text ?? '').split('\n', 2).map((e) => e.trim())
+  return a === '---' || (a.startsWith('<') && b === '---')
+}
+
+
+/**
+ * Returns the links in a page (markdown or html) that could be this site's posts or pages -- as full urls,
+ * de-duped, in the same form as `index.txt`'s (eg: `https://example.com/2026-01-pie/`).  Skips other sites,
+ * `#` & `?` links (eg: `?tags/x`), the homepage, files that aren't pages (eg: `.jpg`), & `SKIP_DIRS`.
+ * For crawling a site w/o any list of its posts.  (2026-11-28)
+ *
+ * @param {string} text  the page
+ * @param {string} page  the page's full url -- its relative links are from here
+ * @param {string} top   the site's full top url, eg: https://example.com/blog/
+ * @returns {string[]}
+ */
+function page_links(text, page, top) {
+  const links = [
+    ...(text ?? '').matchAll(/\]\(\s*<?([^)\s>]+)/g), // markdown, eg: [my pie](2026-01-pie/)
+    ...(text ?? '').matchAll(/\shref\s*=\s*["']([^"']+)["']/gi), // html
+  ].map((e) => e[1])
+
+  const urls = new Set()
+  for (const link of links) {
+    if (link.startsWith('#') || link.includes('?')) continue
+    if (/^[a-z][a-z0-9+.-]*:/i.test(link) && !/^https?:/i.test(link)) continue // eg: mailto:
+
+    let url
+    try {
+      url = new URL(link, page)
+    } catch {
+      continue
+    }
+    url.hash = ''
+    if (!url.href.startsWith(top)) continue // another site
+
+    const path = url.href.slice(top.length).replace(/(^|\/)index\.html?$/, '$1')
+    const file = path.split('/').pop()
+    if (!path) continue // the homepage
+    if (path.split('/').some((dir) => dir.startsWith('.') || dir.startsWith('_') || SKIP_DIRS.has(dir))) continue
+    if (file.includes('.') && !/\.(md|markdown|html?)$/i.test(file)) continue // eg: a picture
+
+    urls.add(new URL(path.endsWith('/') || file.includes('.') ? path : `${path}/`, top).href)
+  }
+  return [...urls]
+}
+
+
 export {
   markdown_to_html, summarize, summarize_markdown, markdown_parse,
   friendly_truncate, krsort, vsort, vrsort, SKIP_DIRS, homepage_markdown,
+  has_front_matter, page_links, date2ymd,
 }
