@@ -71,7 +71,7 @@ const tag = (decodeURIComponent(location.search).match(/^\?tags\/([^&]+)/) || ['
 
 const posts = {}
 
-const dir = await (await fetch(`/posts`)).text()
+const dir = await (await fetch(`posts`)).text()
 // this works locally, but since GH Pages doesnt offer directory indexes, when hosted there
 // just do a static list fallback for now so the demo at least can be shown.
 const markdowns = dir.length
@@ -79,7 +79,7 @@ const markdowns = dir.length
   : ['2020-11-27-dutch-appeltart-pie.md', '2022-01-16-traceys-tamalpais-thirty-3t.md']
 for (const md of markdowns) {
   if (md === 'README.md' || md.match(/\/README.md$/)) continue
-  const url = `/posts/${md}`
+  const url = `posts/${md}`
   const yaml = await (await fetch(url)).text()
   const front_matter = yaml.split('\n---').shift()
   const json = yml.load(front_matter)
