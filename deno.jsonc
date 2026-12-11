@@ -11,7 +11,7 @@
       try:
         deno task vendor --inject
       before plane and
-        deno task vendor--uninject
+        deno task vendor --uninject
       after
     */
     "vendor": "deno run --no-lock --allow-read=. --allow-write=. --allow-run=deno bin/vendor.js --skip=/gh/traceypooh/blogtini@"
