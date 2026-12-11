@@ -112,6 +112,9 @@ node ../blogtini/bin/build.js    # node
 ```
 (In this repo itself: `./bin/build` or `node bin/build.js`.)  See [DENODE.md](DENODE.md) for running on Node.
 
+- `deno task vendor`: self-host JS deps in `vendor/` so a site dir is complete & works offline
+- `deno task vendor --inject`: adds import maps to html files
+
 
 ## Themes
 15 themes ship w/ blogtini: future imperfect (default), editorial, massively, phantom, striped, forty, strata,
@@ -207,7 +210,6 @@ V=2.1.0 &&\
 
 ## Ideas / later
 (Design notes for several of these: [TODO.md](TODO.md)).
-- `deno task vendor`: self-host JS deps in `vendor/` so a copy of a site dir is complete & works offline
 - find posts w/o any list: the GitHub (or GitLab) tree API, or crawl the homepage's local links
 - the build bakes a plain list of every post into the homepage, for no-JS readers
 - import your socials: turn a Mastodon / Bluesky / Instagram / X export into posts

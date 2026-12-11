@@ -134,7 +134,10 @@ function description(fm, body) {
 function posts(cfg, site, seo) {
   const items = []
   for (const path of find_files()) {
+    // remove any import map `bin/vendor.js --inject` wrote (local dev): its own top line, or the end of line 1
     let text = Deno.readTextFileSync(path)
+      .replace(/^<script type=importmap data-vendor>.*?<\/script>\n/, '')
+      .replace(/<script type=importmap data-vendor>.*?<\/script>/, '')
 
     // remove any head line a prior run wrote
     const nl = text.indexOf('\n')
