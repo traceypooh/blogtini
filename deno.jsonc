@@ -7,14 +7,11 @@
 
     "test:cls": "deno run --no-lock -A test/cls.js",
 
-    /*
-      try:
-        deno task vendor --inject
-      before plane and
-        deno task vendor --uninject
-      after
-    */
-    "vendor": "deno run --no-lock --allow-read=. --allow-write=. --allow-run=deno bin/vendor.js --skip=/gh/traceypooh/blogtini@"
+    "vendor": "deno run --no-lock --allow-read=. --allow-write=. --allow-run=deno bin/vendor.js --skip=/gh/traceypooh/blogtini@",
+
+    "vendor:inject": "deno task vendor --inject", // try this before a plane trip :)
+
+    "vendor:uninject": "deno task vendor --uninject", // try this after have wifi again
   },
   "lint": {
     "rules": {
