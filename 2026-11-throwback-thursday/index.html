@@ -5,12 +5,12 @@ categories:
   - website
 tags:
   - blogtini
-  - xslt
   - markdown
   - javascript
   - coding
   - history
   - xml
+  - xslt
 featured: ../img/profile-wide.jpg
 comment: <script src="../theme.js" type="module" charset="utf-8"></script>
 ---
@@ -33,9 +33,9 @@ My setup was my first website, straight up HTML leveraging tables for layout.
 This page would split directly into a website: a top page + a work page and some more, next.
 
 
-## Tables & tiles (~1996–2006)
+## Tables & tiles (~1996-2006)
 I moved my pages to tracey_pooh.home.comcast.net (comcast free offer for storage/hosting).
-"chez Tracey Jaquith": HTML 4, all caps tags, a tiled cloud background, purple text, a sheep skipping rope, & a random quote.
+"chez Tracey Jaquith": HTML 4, all caps tags, a tiled cloud background, purple text, a sheep skipping rope, a random quote.
 Layout by nested tables.
 Every page carried its own copy of the header & nav -- change the nav -> edit every page.
 The "last updated" date came from RCS's `$Date$`, pasted in by a sliver of JS.
@@ -43,11 +43,11 @@ The "last updated" date came from RCS's `$Date$`, pasted in by a sliver of JS.
 [**See it live**](2004/) -- reload for a new random quote.
 
 
-## XSLT (Oct 2005–Sep 2008)
+## XSLT (Oct 2005-Sep 2008)
 The home page grew a link: **"BETA version of my website!"**  It pointed at `index.xml`.
 (It still does -- try it, near the top of the [2004 page](2004/).)
 
-Each page was now an XML file: a last-modified date, & the page's HTML stuffed inside a CDATA block
+Each page was now an XML file: a last-modified date and the page's HTML stuffed inside a CDATA block
 -- plus one line telling the browser to load my stylesheet, [styles.xsl](2006/styles.xsl).
 The _browser_ ran the XSL: it wrote the header & left-hand nav,
 poured the page's HTML into the middle (w/ `disable-output-escaping`), and wrote the footer.
@@ -55,7 +55,7 @@ No server-side anything.
 
 It was _so_ clean.  And honest: an `.xml` file, served as XML, w/ an XSL stylesheet
 -- every content type exactly what it said it was.
-Here's the [write-up from back then](https://traceypooh.com/xslt/), & the
+Here's the [write-up from back then](https://traceypooh.com/xslt/) and the
 [actual `styles.xsl`](2006/styles.xsl),
 Even the blog was XSLT: an RSS feed, `blog.xml`, w/ its own `blog.xsl` to make it
 pretty in a browser.
@@ -86,7 +86,7 @@ Closer!  Still HTML for content, though.
 
 
 ## WordPress (Mar 2009)
-New domain, a real blog, **comments!**...  & a database, PHP, a paid host, & writing in a web form.
+New domain, a real blog, **comments!**...  & a database, PHP, a paid host, and writing in a web form.
 Very much _not_ content-only -- but it's where most of the posts got written.
 I liked the WordPress themes & config flexibility - but as a CS dual-degree coder my entire life,
 it's security was cringe.  I accepted it for a time, liking the comments abilities,
@@ -114,11 +114,11 @@ The output (`public/`) isn't your files any more -- it's Hugo's.
 And a Hugo upgrade can (and did) break your theme & pages sometimes.
 
 
-## blogtini (Jan 2022–)
+## blogtini (Jan 2022-)
 So I split off blogtini.  Each post: front matter & markdown, in a file -- & one JS script line.
 Your browser does the rest.  No required build, no server needed to write.
 (The [optional build](https://github.com/traceypooh/blogtini#readme) makes a
-feed, search, & SEO lines -- it's _optional_.)
+feed, search, and SEO lines -- it's _optional_.)
 
 Content only.  Something else does all the other junk.  Finally.
 
@@ -130,7 +130,7 @@ Here's the "what if" I couldn't have built in 2007: a post that's **XML w/ markd
 
 The browser loads that
 [XML](https://raw.githubusercontent.com/traceypooh/blogtini/main/2026-11-throwback-thursday/xslt/index.xml),
-then runs a tiny `shell.xsl` on it, which writes an HTML page: the markdown in a pre block, & a
+then runs a tiny `shell.xsl` on it, which writes an HTML page: the markdown in a pre block and a
 script tag.  The script (about 15 lines) runs the markdown thru [showdown](https://showdownjs.com) -- the
 same one blogtini uses -- & swaps it in.
 The [source](https://github.com/traceypooh/blogtini/tree/main/2026-11-throwback-thursday/xslt/):
@@ -190,7 +190,7 @@ And even if it lived:
 - crawlers mostly don't either -- your post is a blob of XML to Google
 
 blogtini fudges it, slightly: a post is markdown wearing `text/html`'s clothes,
-so the browser, robots, & everyone will take it.
+so the browser, robots, and everyone will take it.
 Small lie, **very big WIN**.
 
 The same post, the blogtini way with a script tag in the front matter (boiled down, too).  `index.html`:
