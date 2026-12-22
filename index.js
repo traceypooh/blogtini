@@ -198,6 +198,19 @@ function urlify(url, no_trail_slashes = false) {
 }
 
 /**
+ * Returns a `config.yml` menu url, relative to this page -- or as is, if off-site (eg: `https://github.com/...`).
+ * In `file:` mode, a dir gets `index.html` -- before any `?` or `#`, eg: `/?page/1` => `index.html?page/1`
+ */
+function navurl(url) {
+  if (/^[a-z][a-z0-9+.-]*:/i.test(url))
+    return url
+  const [, dir, args] = url.replace(/^\/+/, '').match(/^([^?#]*)(.*)$/)
+  const file = state.filedev && (dir === '' || dir.endsWith('/')) ? 'index.html' : ''
+  const ret = `${state.top_dir}${dir}${file}${args}`
+  return ret === '' ? './' : ret
+}
+
+/**
  * Returns an absolute or relative url for a theme asset;
  * depending on the `config.yml` value of `theme`.
  *
@@ -511,7 +524,8 @@ function rendered() {
       const bt_preview = {
         theme: PREVIEW_THEME, themes: THEMES, url: location.href, title: document.title,
       }
-      globalThis.parent.postMessage({ bt_preview }, location.origin)
+      // (a `file:` page has no origin to name -- `*`: it's just a theme name, url & title)
+      globalThis.parent.postMessage({ bt_preview }, state.filedev ? '*' : location.origin)
     }
     document.documentElement.setAttribute('data-blogtini-rendered', '') // (same name as the event)
     document.dispatchEvent(new CustomEvent('data-blogtini-rendered', { detail: { query_all } }))
@@ -864,7 +878,8 @@ function add_interactivity() {
         evt.preventDefault()
         const theme = to.hash.slice(1)
         globalThis.name = `${PREVIEW_PREFIX}${THEMES.includes(theme) ? theme : PREVIEW_THEME}`
-        location.href = new URL('../', to).href // (the previewer's dir is atop the site)
+        // (the previewer's dir is atop the site)
+        location.href = new URL(state.filedev ? '../index.html' : '../', to).href
         return
       }
     }
@@ -1092,6 +1107,7 @@ export {
   url2post,
   summarize_markdown,
   urlify,
+  navurl,
   datetime,
   markdown_to_html,
   PR,

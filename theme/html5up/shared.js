@@ -6,7 +6,7 @@
 */
 
 import {
-  cfg, state, url2post, imgurl, THEMES,
+  cfg, state, url2post, imgurl, navurl, THEMES,
 } from '../../index.js'
 import { vrsort } from '../../js/text.js'
 // comments are reused from future-imperfect, as is (lit, w/ shadow DOM)
@@ -41,14 +41,6 @@ function site_img() {
   if (!cfg.img_site)
     return ''
   return cfg.img_site.startsWith('https://') ? cfg.img_site : `${state.top_dir}${cfg.img_site}`
-}
-
-/** Returns a menu url, relative to this page -- or as is, if off-site (eg: `https://github.com/...`) */
-function navurl(url) {
-  if (/^[a-z][a-z0-9+.-]*:/i.test(url))
-    return url
-  const ret = `${state.top_dir}${url.replace(/^\/+/, '').concat(state.filedev ? 'index.html' : '')}`
-  return ret === '' ? './' : ret
 }
 
 /** Returns `<li>`s of `config.yml` `menu.main` links */

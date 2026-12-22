@@ -5,7 +5,7 @@ import {
   css_buttons, css_headers, css_links, css_forms, css_normalize, css_theme, css_fontawesome,
 } from './css.js'
 import {
-  cfg, state, PR, url2post, reveal, THEMES,
+  cfg, state, PR, url2post, reveal, navurl, THEMES,
 } from '../../index.js'
 
 
@@ -53,14 +53,6 @@ customElements.define('bt-body', class extends LitElement {
       }
     }
 
-    const navurl = (e) => {
-      if (/^[a-z][a-z0-9+.-]*:/i.test(e.url))
-        return e.url // off-site, eg: https://github.com/...
-      const url =
-        `${state.top_dir}${e.url.replace(/^\/+/, '').concat(state.filedev ? 'index.html' : '')}`
-      return (url === '') ? './' : url
-    }
-
     // NOTE: for single page/post pages, this gets replaced w/ the more specific post info
     const share_generic = { url: location.href, title: cfg.title }
 
@@ -78,7 +70,7 @@ customElements.define('bt-body', class extends LitElement {
       </a>
     </h1>
     <menu id="site-nav-menu" class="flyout-menu menu">
-      ${cfg.menu.main.map((e) => html`<a href="${navurl(e)}" class="nav link">${unsafeHTML(e.pre)} ${e.name}</a>`)}
+      ${cfg.menu.main.map((e) => html`<a href="${navurl(e.url)}" class="nav link">${unsafeHTML(e.pre)} ${e.name}</a>`)}
 
       ${cfg.header.share ? html`<a href="#share-menu" class="nav link share-toggle" @click=${this.nav_toggle}><i class="fas fa-share-alt">&nbsp;</i>Share</a>` : ''}
 

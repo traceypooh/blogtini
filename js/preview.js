@@ -136,6 +136,9 @@ const BAR = `
 // if the framed page hasn't said anything by then: its blogtini is older than previews (or isn't blogtini)
 const NO_REPLY_MS = 8000
 
+// a local `file:` url, eg: opened in VS Code's Integrated Browser -- each file is its own (opaque) origin
+const FILEDEV = location.protocol === 'file:'
+
 // Loaded inside a frame (eg: our own preview's)?  Take over the whole window instead -- no previewer in a
 // previewer.  (blogtini itself turns links to us, in a preview, into theme switches -- so this is rare)
 if (globalThis.parent !== globalThis) {
@@ -154,8 +157,11 @@ function start_url() {
   const start = new URLSearchParams(location.search).get('start')?.replace(/^\/+/, '') ?? ''
   // just this site's pages -- nothing w/ a scheme (eg: `https:`, `javascript:`) or a host (`//`, `\\`)
   if (/^[a-z][a-z0-9+.-]*:|^[/\\]{2}/i.test(start))
-    return '../'
-  return `../${start}`
+    return FILEDEV ? '../index.html' : '../'
+  // a `file:` url has no server to find a dir's index.html -- add it, before any `?` or `#` (2026-12-21)
+  const [, dir, args] = start.match(/^([^?#]*)(.*)$/)
+  const file = FILEDEV && (dir === '' || dir.endsWith('/')) ? 'index.html' : ''
+  return `../${dir}${file}${args}`
 }
 
 let themes = []
@@ -236,7 +242,9 @@ document.addEventListener('keydown', (evt) => {
 
 // the page in the frame says what it's showing, each time it's drawn
 globalThis.addEventListener('message', (evt) => {
-  const msg = evt.origin === location.origin ? evt.data?.bt_preview : null
+  // (`file:` pages have no origin to compare -- so: just our own frame's)
+  const ok = FILEDEV ? evt.source === frame.contentWindow : evt.origin === location.origin
+  const msg = ok ? evt.data?.bt_preview : null
   if (!msg)
     return
   if (!themes.length) {

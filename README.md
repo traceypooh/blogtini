@@ -175,11 +175,15 @@ Privacy: a pinned site's readers make no requests to blogtini.com (GitHub Pages)
 
 
 ## Local development
+For VS Code, w/ no server & no settings: open your `index.html`, then its 🌐 button (top right) → `Open in Integrated Browser`.
+
+**OR**
 Any static file webserver will do:
 ```sh
 ( sleep 3; open http://localhost:8000 ) &
 python3 -m http.server
 ```
+
 Or Safari, w/ no server: Develop menu → check `Disable Cross-Origin Restrictions`, open your `index.html` as a
 `file:` url (uncheck it when done).
 
