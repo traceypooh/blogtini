@@ -175,6 +175,8 @@ style.textContent = CSS
 document.head.append(style)
 document.body.innerHTML = BAR
 document.querySelector('.brand').textContent = location.hostname || 'site'
+if (FILEDEV)
+  document.querySelector('.brand').href = '../index.html'
 
 // (the name is set before the frame is in the page -- so its window starts w/ it)
 const frame = document.createElement('iframe')

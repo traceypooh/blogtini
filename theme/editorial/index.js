@@ -197,7 +197,7 @@ function sidebar_about() {
   ${cfg.intro?.paragraph ? `<p>${cfg.intro.paragraph}</p>` : ''}
   ${cfg.sidebar.about ? `<p>${cfg.sidebar.about}</p>` : ''}
   <ul class="actions">
-    <li><a href="${esc(state.top_dir)}about" class="button">Learn More</a></li>
+    <li><a href="${esc(state.top_dir)}about/" class="button">Learn More</a></li>
   </ul>
 </section>`
 }

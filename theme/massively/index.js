@@ -173,7 +173,7 @@ function footer_about(recent) {
   ${site_img() ? `<p><a href="${esc(state.top_page)}"><img class="site-img" src="${esc(site_img())}" alt=""></a></p>` : ''}
   ${cfg.sidebar.about ? `<p>${cfg.sidebar.about}</p>` : ''}
   <ul class="actions">
-    <li><a href="${esc(state.top_dir)}about" class="button">Learn More</a></li>
+    <li><a href="${esc(state.top_dir)}about/" class="button">Learn More</a></li>
   </ul>`
     : ''}
   ${cfg.sidebar.post_amount && recent.length

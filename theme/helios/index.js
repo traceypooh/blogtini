@@ -203,10 +203,10 @@ function sidebar(recent, categories, tags) {
   return `
 <hr class="first" />
 <section>
-  <header><h3><a href="${esc(state.top_dir)}about">About</a></h3></header>
+  <header><h3><a href="${esc(state.top_dir)}about/">About</a></h3></header>
   ${site_img() ? `<p><img class="site-img" src="${esc(site_img())}" alt=""></p>` : ''}
   ${cfg.sidebar.about ? `<p>${cfg.sidebar.about}</p>` : ''}
-  <footer><a href="${esc(state.top_dir)}about" class="button">Learn More</a></footer>
+  <footer><a href="${esc(state.top_dir)}about/" class="button">Learn More</a></footer>
 </section>
 ${cfg.sidebar.post_amount && recent.length
   ? `

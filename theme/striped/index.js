@@ -108,7 +108,7 @@ customElements.define('bt-body', class extends HTMLElement {
     <div class="inner">
       ${site_img() ? `<a href="${esc(state.top_page)}"><img class="site-img" src="${esc(site_img())}" alt=""></a>` : ''}
       ${cfg.intro?.paragraph ? `<p>${cfg.intro.paragraph}</p>` : ''}
-      ${cfg.sidebar.about ? `<p>${cfg.sidebar.about} <a href="${esc(state.top_dir)}about">Learn more</a></p>` : ''}
+      ${cfg.sidebar.about ? `<p>${cfg.sidebar.about} <a href="${esc(state.top_dir)}about/">Learn more</a></p>` : ''}
     </div>
   </section>`
     : ''}

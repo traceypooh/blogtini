@@ -156,7 +156,7 @@ function contact_about() {
   ${site_img() ? `<p><a href="${esc(state.top_page)}"><img class="site-img" src="${esc(site_img())}" alt=""></a></p>` : ''}
   ${cfg.sidebar.about ? `<p>${cfg.sidebar.about}</p>` : ''}
   <ul class="actions">
-    <li><a href="${esc(state.top_dir)}about" class="button">Learn More</a></li>
+    <li><a href="${esc(state.top_dir)}about/" class="button">Learn More</a></li>
     ${cfg.contact?.email_service ? `<li><a href="${esc(state.top_page)}?contact" class="button primary">Contact</a></li>` : ''}
   </ul>
 </section>`

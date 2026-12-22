@@ -884,6 +884,19 @@ function add_interactivity() {
       }
     }
 
+    // `file:` url has no server to find a dir's index.html -- eg: a markdown link `[x](preview/)`.
+    // So on click, a local dir link gets index.html, before any `?` or `#` -- in its (still relative) href.
+    // The browser then follows it as usual: same tab, new tab, etc.
+    if (state.filedev) {
+      const a = path.find((e) => e.matches?.('a[href]'))
+      const href = a?.getAttribute('href')
+      const to = a ? new URL(href, a.baseURI) : null
+      if (to?.protocol === 'file:' && to.pathname.endsWith('/')) {
+        const [, dir, args] = href.match(/^([^?#]*)(.*)$/)
+        a.setAttribute('href', `${dir}index.html${args}`) // eg: preview/ => preview/index.html
+      }
+    }
+
     // (`.theme-menu`, too: for a theme w/ a 2nd picker, eg: in a phone nav panel -- ids must be unique)
     const link = path.find((e) => e.matches?.('#theme-menu a, .theme-menu a'))
     // a "try this theme" link, eg: in a post's markdown: `[Try it now](#theme=librarian)`

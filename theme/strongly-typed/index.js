@@ -128,7 +128,7 @@ customElements.define('bt-body', class extends HTMLElement {
             ${site_img() ? `<p><img src="${esc(site_img())}" alt="" style="max-width: 6em; border-radius: 100%"></p>` : ''}
             ${cfg.sidebar.about ? `<p>${cfg.sidebar.about}</p>` : ''}
             <ul class="actions">
-              <li><a href="${esc(state.top_dir)}about" class="button icon solid fa-file">Learn More</a></li>
+              <li><a href="${esc(state.top_dir)}about/" class="button icon solid fa-file">Learn More</a></li>
               ${cfg.contact?.email_service ? `<li><a href="${esc(state.top_page)}?contact" class="button icon solid fa-envelope">Contact</a></li>` : ''}
             </ul>
           </section>
@@ -214,11 +214,11 @@ ${cfg.sidebar.post_amount && recent.length
   <ul class="divided">
     <li>
       <article class="box highlight">
-        <header><h3><a href="${esc(state.top_dir)}about">About</a></h3></header>
-        ${site_img() ? `<a href="${esc(state.top_dir)}about" class="image left"><img src="${esc(site_img())}" alt=""></a>` : ''}
+        <header><h3><a href="${esc(state.top_dir)}about/">About</a></h3></header>
+        ${site_img() ? `<a href="${esc(state.top_dir)}about/" class="image left"><img src="${esc(site_img())}" alt=""></a>` : ''}
         ${cfg.sidebar.about ? `<p>${cfg.sidebar.about}</p>` : ''}
         <ul class="actions">
-          <li><a href="${esc(state.top_dir)}about" class="button icon solid fa-file">Learn More</a></li>
+          <li><a href="${esc(state.top_dir)}about/" class="button icon solid fa-file">Learn More</a></li>
         </ul>
       </article>
     </li>

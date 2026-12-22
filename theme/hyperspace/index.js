@@ -208,7 +208,7 @@ function about() {
       <section>
         ${cfg.sidebar.about ? `<p>${cfg.sidebar.about}</p>` : ''}
         <ul class="actions">
-          <li><a href="${esc(state.top_dir)}about" class="button">Learn More</a></li>
+          <li><a href="${esc(state.top_dir)}about/" class="button">Learn More</a></li>
           ${cfg.contact?.email_service ? `<li><a href="${esc(state.top_page)}?contact" class="button">Contact</a></li>` : ''}
         </ul>
       </section>

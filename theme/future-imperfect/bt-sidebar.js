@@ -85,7 +85,7 @@ customElements.define('bt-sidebar', class extends LitElement {
       </header>
       <p> ${unsafeHTML(cfg.sidebar.about)}</p>
       <footer>
-        <a href="${state.top_dir}about" class="button">Learn More</a>
+        <a href="${state.top_dir}about/" class="button">Learn More</a>
       </footer>
     </section>`
     : ''}
