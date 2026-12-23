@@ -22,7 +22,7 @@ one shared theme JS "paints" it.  **No build step is required; an optional build
 - `js/` -- also: search (lunr), text helpers (pure: Deno unit-tested), a tiny DOM for Deno
 - `test/` -- tests (`deno task test`, `deno task test:themes`, `deno task test:cls`), on a tiny site: `test/fixtures/site/`.
   `research/` -- R&D experiments & findings (not tests)
-- `theme/<name>/index.js` (+ `index.css`) -- 15 themes.  `future-imperfect` (default) & `grid`: lit, shadow DOM.
+- `theme/<name>/index.js` (+ `index.css`) -- 16+ themes.  `future-imperfect` (default) & `grid`: lit, shadow DOM.
   The rest: plain custom elements, light DOM, sharing `theme/html5up/shared.js`, fonts & Font Awesome
 - `bin/build.js` -- the optional build: writes `index.xml` (feed + sitemap + search index); `--seo` adds post head lines.
   `bin/build` is the GitHub Action's entry point (other sites' workflows call it -- keep it working)
