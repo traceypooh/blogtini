@@ -295,7 +295,9 @@ customElements.define('bt-posts', class extends HTMLElement {
     // the secret door leads deeper: a post older than any on this level -- the same one each visit
     // (all_posts() is newest first)
     const here = new Set(posts.map(([url]) => url2post(url)?.url))
-    const deeper = rambles.slice(1 + Math.max(-1, ...rambles.map((p, i) => (here.has(p.url) ? i : -1))))
+    const deeper = rambles.slice(
+      1 + Math.max(-1, ...rambles.map((p, i) => (here.has(p.url) ? i : -1))),
+    )
     const pick = deeper[hash(posts.map(([url]) => url).join(' ')) % (deeper.length || 1)]
     const secret = pick ? { href: urlify(pick.url), title: pick.title ?? '' } : null
 

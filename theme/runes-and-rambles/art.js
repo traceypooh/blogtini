@@ -166,7 +166,11 @@ function corridor() {
 /** A torch, leaning out from the wall in an iron ring bracket */
 function torch() {
   // (the head's top, after the tilt: where the flame starts)
-  const [tilt, fx, fy] = [18, 36 + (26 * Math.sin(Math.PI / 10)), 80 - (26 * Math.cos(Math.PI / 10))]
+  const [tilt, fx, fy] = [
+    18,
+    36 + (26 * Math.sin(Math.PI / 10)),
+    80 - (26 * Math.cos(Math.PI / 10)),
+  ]
   return `
 <svg viewBox="0 0 70 130" class="art torch">
   <path d="${stones(0, 0, 70, 130, 13, 22)}" class="thin faint"/>

@@ -190,9 +190,9 @@ document.body.append(frame)
 /**
  * A theme's name, to show people, eg: 'runes-and-rambles' => 'runes & rambles'.  (a copy of index.js's --
  * this page doesn't load index.js)
- * @param {string} theme
+ * @param {string} dir
  */
-const theme_name = (theme) => theme.replace(/-and-/g, ' & ').replace(/-/g, ' ')
+const theme_name = (dir) => dir.replace(/-and-/g, ' & ').replace(/-/g, ' ')
 
 
 /** Updates the bar for the current theme */

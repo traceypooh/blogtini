@@ -66,9 +66,9 @@ function scheme_toggles(root) {
 }
 
 /** Returns the copyright line's html, crediting the HTML5 UP theme (CC BY 3.0) */
-function copyright(theme_name, theme_url) {
+function copyright(design, theme_url) {
   return `${cfg.copyright ? esc(cfg.copyright) : `&copy; ${esc(state.newest?.slice(0, 4) ?? '')} ${esc(cfg.author ?? cfg.title)}`}.
-    Design: <a href="${esc(theme_url)}" target="_blank" rel="noopener">${esc(theme_name)} by HTML5 UP</a>.
+    Design: <a href="${esc(theme_url)}" target="_blank" rel="noopener">${esc(design)} by HTML5 UP</a>.
     Powered by <a href="https://blogtini.com/" target="_blank" rel="noopener">blogtini.com</a>.`
 }
 

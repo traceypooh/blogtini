@@ -112,7 +112,11 @@ function dungeon_map(areas, stairs = {}) {
     const x = 1 + (c * SLOT_W) + int(rnd, 1, SLOT_W - 1 - w)
     const y = 1 + (r * SLOT_H) + int(rnd, 1, SLOT_H - 1 - h)
     return {
-      ...area, x, y, w, h, cx: x + Math.floor(w / 2), cy: y + Math.floor(h / 2), cut: w >= 5 && h >= 5 && rnd() < 0.35,
+      ...area,
+      x, y, w, h,
+      cx: x + Math.floor(w / 2),
+      cy: y + Math.floor(h / 2),
+      cut: w >= 5 && h >= 5 && rnd() < 0.35,
     }
   })
 
@@ -133,7 +137,9 @@ function dungeon_map(areas, stairs = {}) {
     join(rooms[i - 1], rooms[i])
   // & a loop or two: a room to its neighbor in the next row
   for (let i = 0; i < n; i++) {
-    const below = rooms.find((e, j) => j > i + 1 && Math.abs(e.cx - rooms[i].cx) < SLOT_W && e.y > rooms[i].y + 2)
+    const below = rooms.find(
+      (e, j) => j > i + 1 && Math.abs(e.cx - rooms[i].cx) < SLOT_W && e.y > rooms[i].y + 2,
+    )
     if (below && rnd() < 0.3)
       join(rooms[i], below)
   }
@@ -232,7 +238,11 @@ function dungeon_map(areas, stairs = {}) {
     if (room.fountain) s += at('fountain', x2, y1)
     if (room.pillars) {
       const spots = room.w >= 5 && room.h >= 4
-        ? [[room.x + 1, room.y + 1], [room.x + room.w - 2, room.y + 1], [room.x + 1, y2 - 1], [room.x + room.w - 2, y2 - 1]]
+        ? [
+          [room.x + 1, room.y + 1],
+          [room.x + room.w - 2, room.y + 1],
+          [room.x + 1, y2 - 1], [room.x + room.w - 2, y2 - 1],
+        ]
         : [[x1 + 1, y1], [x2 - 1, y1]]
       s += spots.map(([x, y]) => at('pillar', x, y)).join('')
     }
