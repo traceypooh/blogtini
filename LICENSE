@@ -2,7 +2,8 @@ blogtini -- Copyright (c) 2022-2026 Tracey Jaquith  (https://blogtini.com)
 
 What's licensed how:
 - blogtini's code -- everything here, except as below: the MIT License (below).
-- blogtini's own theme designs -- theme/librarian, theme/dossier & theme/cosmos (their css, markup & artwork):
+- blogtini's own theme designs -- theme/librarian, theme/dossier, theme/cosmos & theme/runes-and-rambles (their css, markup &
+  artwork):
   Creative Commons Attribution 4.0 (CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
   Credit: keep the theme's "Design: ... by blogtini" footer link -- or credit blogtini.com somewhere similar.
 - Third-party pieces -- the HTML5 UP ports, other themes, fonts & icons -- keep their own licenses, in their

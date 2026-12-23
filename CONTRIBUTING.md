@@ -25,7 +25,7 @@ short forms for a **theme bug**, a **theme request**, & an **idea**.  For a them
 which theme, a screenshot, your browser, the window width, & light or dark (the "Scheme" lightbulb).
 
 ### 2. Port a theme
-blogtini has 15 themes; there are lots more good ones.  [THEMES.md "Next ports"](THEMES.md#next-ports) lists
+blogtini has 16 themes; there are lots more good ones.  [THEMES.md "Next ports"](THEMES.md#next-ports) lists
 HTML5 UP templates not done yet, most downloaded first -- good blog fits: **Prologue**, **Spectral**,
 **ZeroFour**, **Escape Velocity**, **Dopetrope**, **Verti**, **Read Only**.  And beyond HTML5 UP: **Doks**,
 **Ananke**, **Clean White**.

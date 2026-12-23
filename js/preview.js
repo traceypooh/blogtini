@@ -187,10 +187,18 @@ frame.src = url
 document.body.append(frame)
 
 
+/**
+ * A theme's name, to show people, eg: 'runes-and-rambles' => 'runes & rambles'.  (a copy of index.js's --
+ * this page doesn't load index.js)
+ * @param {string} theme
+ */
+const theme_name = (theme) => theme.replace(/-and-/g, ' & ').replace(/-/g, ' ')
+
+
 /** Updates the bar for the current theme */
 function bar() {
   const idx = themes.indexOf(theme)
-  $('name').textContent = theme.replace(/-/g, ' ')
+  $('name').textContent = theme_name(theme)
   $('count').textContent = idx >= 0 ? `${idx + 1} / ${themes.length}` : ''
   $('prev').disabled = themes.length < 2
   $('next').disabled = themes.length < 2
@@ -200,7 +208,7 @@ function bar() {
     if (b.dataset.theme === theme)
       reveal_button(b)
   }
-  document.title = `${theme.replace(/-/g, ' ')} :: theme previews`
+  document.title = `${theme_name(theme)} :: theme previews`
   history.replaceState(null, '', `#${theme}`)
 }
 
@@ -253,7 +261,7 @@ globalThis.addEventListener('message', (evt) => {
     themes = msg.themes
     for (const t of themes) {
       const b = document.createElement('button')
-      b.textContent = t.replace(/-/g, ' ')
+      b.textContent = theme_name(t)
       b.dataset.theme = t
       b.addEventListener('click', () => show(t))
       $('themes').append(b)

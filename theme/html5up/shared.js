@@ -6,7 +6,7 @@
 */
 
 import {
-  cfg, state, url2post, imgurl, navurl, THEMES,
+  cfg, state, url2post, imgurl, navurl, THEMES, theme_name,
 } from '../../index.js'
 import { vrsort } from '../../js/text.js'
 // comments are reused from future-imperfect, as is (lit, w/ shadow DOM)
@@ -50,7 +50,7 @@ function menu_items() {
 
 /** Returns `<li>`s for the theme picker -- for inside a `<ul id="theme-menu">` (blogtini finds its links) */
 function theme_items() {
-  return THEMES.map((e) => `<li><a href="#">${e.replace(/-/g, ' ')}</a></li>`).join('')
+  return THEMES.map((e) => `<li><a href="#">${esc(theme_name(e))}</a></li>`).join('')
 }
 
 /**
@@ -169,10 +169,13 @@ function comments_entryid(post) {
   return new URL(relative_path, 'https://blogtini.com').pathname.replace(/^\/+/, '').replace(/\/+$/, '')
 }
 
-/** Returns `<bt-comments>` for a post -- or '' if not a post, or comments are off */
-function comments(post) {
+/**
+ * Returns `<bt-comments>` for a post -- or '' if not a post, or comments are off
+ * @param {object} labels  optional: the form's own placeholders, eg: { email: 'Thine Email' } (see bt-comments.js)
+ */
+function comments(post, labels) {
   return post.type === 'post' && cfg.staticman?.enabled
-    ? `<bt-comments entryid="${esc(comments_entryid(post))}"></bt-comments>`
+    ? `<bt-comments entryid="${esc(comments_entryid(post))}" ${labels ? `labels="${esc(JSON.stringify(labels))}"` : ''}></bt-comments>`
     : ''
 }
 
@@ -288,7 +291,7 @@ function nav_panel_links() {
     link('#scheme', '<i class="fas fa-lightbulb"></i> Scheme', 0, 'scheme-toggle'),
     cfg.header.theme
       ? `<span class="link depth-0"><span class="indent-0"></span><i class="fas fa-palette"></i> Theme</span>
-         <div class="theme-menu">${THEMES.map((e) => link('#', e.replace(/-/g, ' '), 1)).join('')}</div>`
+         <div class="theme-menu">${THEMES.map((e) => link('#', esc(theme_name(e)), 1)).join('')}</div>`
       : '',
   ].join('')
 }
@@ -348,5 +351,5 @@ function preload() {
 export {
   esc, nodes, post_img, site_img, navurl, menu_items, theme_items, scheme_toggles, copyright,
   social_icons, pager, comments, taxonomy, highlight_code, histogram_items, tag_cloud,
-  contact_form, preload, dropdowns, nav_panel, nav_panel_links, social_list,
+  contact_form, preload, dropdowns, nav_panel, nav_panel_links, social_list, comments_entryid,
 }

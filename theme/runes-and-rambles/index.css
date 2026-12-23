@@ -1,0 +1,717 @@
+/*
+  Runes & Rambles theme for blogtini -- our own.  An old-school dungeon module: black ink on paper, a blue
+  graph paper map, pen & ink drawings.  Dark: by torchlight.
+  Fonts, self-hosted (all OFL), in fonts/: IM Fell English (& italic), IM Fell English SC, Uncial Antiqua.
+*/
+@import url(../html5up/fontawesome/css/fontawesome-all.min.css);
+
+@font-face {
+  font-family: "IM Fell English";
+  src: url("fonts/im-fell-english-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "IM Fell English";
+  src: url("fonts/im-fell-english-latin-400-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IM Fell English SC";
+  src: url("fonts/im-fell-english-sc-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Uncial Antiqua";
+  src: url("fonts/uncial-antiqua-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --table: #d9cfb6;           /* the game table, around the page */
+  --paper: #fbf7ec;
+  --ink: #1d1a15;
+  --muted: #5f5747;
+  --rule: #b3a687;
+  --accent: #7d2617;          /* headings: oxblood */
+  --box: #ece3cb;             /* read aloud boxes */
+  --map-rock: #3a6aae;        /* the map: solid blue rock ... */
+  --map-floor: #fdfcf6;       /* ... floors of graph paper */
+  --map-grid: #a7bfe0;
+  --map-lit: #fff0ad;
+  --ink-blend: multiply;
+  --body: "IM Fell English", "Iowan Old Style", Palatino, Georgia, serif;
+  --caps: "IM Fell English SC", "IM Fell English", Palatino, Georgia, serif;
+  --uncial: "Uncial Antiqua", "IM Fell English SC", Palatino, Georgia, serif;
+}
+
+/* by torchlight */
+[scheme="dark"] {
+  --table: #0c0906;
+  --paper: #1c1712;
+  --ink: #eadfc6;
+  --muted: #ac9b7d;
+  --rule: #4b3e2c;
+  --accent: #e8913f;
+  --box: #2a2219;
+  --map-rock: #13243f;
+  --map-floor: #e6dcc2;
+  --map-grid: #8a9fbf;
+  --map-lit: #ffcf70;
+  --ink-blend: screen;
+}
+
+html {
+  font-size: 18px;
+}
+body {
+  margin: 0;
+  background: var(--table);
+  color: var(--ink);
+  font-family: var(--body);
+  line-height: 1.55;
+}
+bt-body {
+  display: block;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 5rem;
+}
+a {
+  color: inherit;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 0.15em;
+}
+a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+h1, h2, h3 {
+  font-family: var(--caps);
+  font-weight: normal;
+  color: var(--accent);
+  line-height: 1.2;
+}
+#wrapper > * {
+  background: var(--paper);
+  padding: 1.5rem 2rem;
+  margin: 0 0 1.5rem;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+.bt-posts-heading {
+  display: none; /* each level has its own title */
+}
+
+
+/* the shared svg defs: no space */
+.rr-defs {
+  position: absolute;
+}
+
+/* line art */
+.art {
+  display: block;
+  color: var(--ink);
+}
+.art .line, .art .thin, .art .band {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art .line {
+  stroke-width: 1.6;
+}
+.art .thin {
+  stroke-width: 0.7;
+}
+.art .faint {
+  opacity: 0.45;
+}
+.art .band {
+  stroke-width: 3;
+}
+.art .paper {
+  fill: var(--paper);
+}
+.art .ink, .art .figure .ink {
+  fill: currentColor;
+}
+.art .shadow {
+  fill: #000;
+  stroke: #444;
+  stroke-width: 0.6;
+}
+.art .eye {
+  fill: #f6e27a;
+}
+.art .flame {
+  fill: var(--paper);
+  stroke: currentColor;
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.art .flame.inner {
+  fill: currentColor;
+  opacity: 0.25;
+}
+.hatch-line {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+.grid-floor {
+  fill: var(--map-floor);
+}
+.grid-line {
+  fill: none;
+  stroke: var(--map-grid);
+  stroke-width: 0.6;
+}
+
+
+/* the cover */
+.cover {
+  text-align: center;
+  background: var(--paper);
+  border: 3px double var(--ink);
+  padding: 1rem 1.5rem 0.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+.cover .module-code {
+  margin: 0;
+  text-align: left;
+  font-family: var(--caps);
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.cover .title {
+  font-family: var(--uncial);
+  font-size: 1.6rem;
+  margin: 0.1rem 0 0.5rem;
+  color: var(--accent);
+}
+.cover .title a {
+  text-decoration: none;
+}
+.cover.big .title {
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  margin: 0.5rem 0 0.25rem;
+}
+.cover .subtitle {
+  font-style: italic;
+  color: var(--muted);
+  margin: 0;
+}
+.cover-art {
+  max-width: 22rem;
+  margin: 1rem auto 0.5rem;
+}
+.cover .blurb {
+  max-width: 34rem;
+  margin: 0.5rem auto 1rem;
+}
+.cover nav ul {
+  list-style: none;
+  margin: 0.75rem 0 0.25rem;
+  padding: 0.5rem 0 0;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  font-family: var(--caps);
+}
+.cover nav a {
+  text-decoration: none;
+}
+.cover nav i {
+  font-size: 0.8em;
+  color: var(--muted);
+}
+
+
+/* a level: its map & its key */
+.level > h2 {
+  font-family: var(--uncial);
+  text-align: center;
+  font-size: 1.8rem;
+  margin: 0 0 1rem;
+}
+.map-plate {
+  margin: 0 0 1.5rem;
+}
+.dungeon-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--ink);
+}
+.dungeon-map .rock {
+  fill: var(--map-rock);
+}
+.dungeon-map .floor {
+  fill: url(#rr-grid);
+}
+.dungeon-map .room .floor {
+  transition: fill 0.15s;
+}
+.dungeon-map .room:hover .floor,
+.dungeon-map .room:focus .floor,
+.dungeon-map .stairs:hover .floor {
+  fill: var(--map-lit);
+}
+.dungeon-map .num {
+  fill: var(--map-rock);
+  font-family: var(--caps);
+  font-size: 15px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.dungeon-map .stairs path {
+  stroke: var(--map-rock);
+  stroke-width: 1.2;
+}
+/* map symbols: blue lines, like the rest of the map */
+.dungeon-map .sym, .map-legend .sym {
+  fill: none;
+  stroke: var(--map-rock);
+  stroke-width: 1;
+}
+.dungeon-map .sym.fill, .map-legend .sym.fill {
+  fill: var(--map-rock);
+  stroke: none;
+}
+.dungeon-map .sym.door, .map-legend .sym.door {
+  fill: var(--map-floor);
+}
+.dungeon-map .secret, .map-legend .secret {
+  fill: var(--map-rock);
+  font-family: var(--caps);
+  font-size: 9px;
+  font-weight: bold;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.dungeon-map .alcove:hover .floor {
+  fill: var(--map-lit);
+}
+/* trap doors: just in rooms whose post has comments (the theme adds `.stirs`) */
+.dungeon-map .trapdoor, .map-legend .trapdoor {
+  display: none;
+}
+.dungeon-map .room.stirs .trapdoor, .map-legend .trapdoor.stirs {
+  display: revert;
+}
+.map-legend {
+  list-style: none;
+  margin: 0.6rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.map-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+/* each symbol on a tiny piece of map: a square of floor, in the blue rock */
+.map-legend svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex: none;
+}
+.map-legend .rock {
+  fill: var(--map-rock);
+}
+.map-legend .floor {
+  fill: var(--map-floor);
+}
+.map-plate figcaption {
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+.level .key {
+  font-size: 1.3rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.3rem;
+}
+
+/* an area, in the key */
+.area {
+  padding: 0.5rem 0 1rem;
+  border-bottom: 1px dotted var(--rule);
+  overflow: hidden; /* (its floated picture) */
+}
+.area:last-child {
+  border-bottom: none;
+}
+.area h3 {
+  font-size: 1.25rem;
+  margin: 0.4rem 0 0.2rem;
+}
+.area h3 a {
+  text-decoration: none;
+}
+.area .num {
+  color: var(--map-rock);
+}
+.area .enter {
+  margin: 0.3rem 0 0;
+  font-family: var(--caps);
+}
+
+/* a stat block */
+.stats {
+  font-size: 0.9rem;
+  margin: 0 0 0.6rem;
+}
+.stats b {
+  font-family: var(--caps);
+  font-weight: normal;
+  color: var(--muted);
+}
+.module-page > .stats {
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 0.4rem 0;
+  font-size: 0.95rem;
+}
+
+/* boxed text: read it aloud to the players */
+.read-aloud {
+  background: var(--box);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--ink);
+  padding: 0.6rem 0.9rem;
+  margin: 0.5rem 0;
+  font-style: italic;
+}
+.module-page .post-body > .read-aloud::first-letter {
+  font-family: var(--uncial);
+  font-style: normal;
+  float: left;
+  font-size: 3.3em;
+  line-height: 0.85;
+  margin: 0.08em 0.12em 0 0;
+  padding: 0.1em 0.15em;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--accent);
+}
+
+/* pictures: pen & ink drawings -- hover or tap shows the real photo */
+img.ink {
+  filter: url(#rr-ink);
+  mix-blend-mode: var(--ink-blend);
+  transition: filter 0.3s;
+  cursor: zoom-in;
+}
+[scheme="dark"] img.ink {
+  filter: url(#rr-ink) invert(0.88) sepia(0.3);
+}
+img.ink:hover, img.ink.unveiled {
+  filter: none;
+  mix-blend-mode: normal;
+}
+.plate {
+  margin: 1rem 0;
+  border: 1px solid var(--ink);
+  padding: 0.4rem;
+  background: var(--paper);
+}
+.plate img {
+  display: block;
+  width: 100%;
+}
+.plate figcaption {
+  font-style: italic;
+  text-align: center;
+  color: var(--muted);
+  margin-top: 0.3rem;
+}
+.plate.small {
+  float: right;
+  width: 9rem;
+  margin: 0.2rem 0 0.5rem 1rem;
+}
+
+
+/* a post */
+.module-page {
+  position: relative;
+}
+.module-page h1 {
+  font-family: var(--uncial);
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  margin: 0.25rem 0 0.75rem;
+}
+.post-body h2 {
+  font-size: 1.4rem;
+}
+.post-body h3 {
+  font-size: 1.15rem;
+}
+.post-body blockquote {
+  border-left: 3px double var(--rule);
+  margin: 1rem 0;
+  padding: 0 1rem;
+  font-style: italic;
+}
+.post-body pre, .post-body code {
+  font-size: 0.85em;
+}
+.post-body pre {
+  background: var(--box);
+  padding: 0.75rem;
+  overflow-x: auto;
+}
+.post-body table {
+  border-collapse: collapse;
+}
+.post-body th, .post-body td {
+  border: 1px solid var(--rule);
+  padding: 0.2rem 0.5rem;
+}
+.fin {
+  text-align: center;
+  font-family: var(--caps);
+  color: var(--muted);
+  margin: 2rem 0 1rem;
+}
+
+/* the margin's pen & ink drawing: out in the margin on a wide screen -- else a tailpiece */
+.marginalia {
+  width: 10rem;
+  margin: 1.5rem auto 0;
+  opacity: 0.9;
+}
+@media (min-width: 1250px) {
+  .marginalia {
+    position: absolute;
+    top: 8rem;
+    right: -13rem;
+    margin: 0;
+  }
+}
+
+
+/* tags: the random encounter table */
+.encounters {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 30rem;
+}
+.encounters th {
+  font-family: var(--caps);
+  font-weight: normal;
+  text-align: left;
+  border-bottom: 2px solid var(--ink);
+}
+.encounters td, .encounters th {
+  padding: 0.2rem 0.6rem;
+}
+.encounters tbody tr:nth-child(odd) {
+  background: var(--box);
+}
+.encounters td:first-child, .encounters th:first-child,
+.encounters td:last-child, .encounters th:last-child {
+  text-align: center;
+  white-space: nowrap;
+}
+.index {
+  columns: 2 12rem;
+  padding-left: 1.2rem;
+}
+.count {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+
+
+/* stairs & passages */
+.passages {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 1.5rem;
+}
+.passages a {
+  display: block;
+  background: var(--paper);
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  max-width: 48%;
+}
+.passages .next {
+  text-align: right;
+}
+.passages small {
+  display: block;
+  font-family: var(--caps);
+  color: var(--muted);
+}
+
+
+/* the appendix */
+.appendix {
+  background: var(--paper);
+  padding: 1rem 2rem 1.5rem;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+.appendix > h2 {
+  font-family: var(--uncial);
+  text-align: center;
+  margin: 0 0 0.5rem;
+}
+.appendix .boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem 2rem;
+}
+.appendix h3 {
+  font-size: 1.1rem;
+  border-bottom: 1px solid var(--rule);
+  margin: 0.75rem 0 0.4rem;
+}
+.appendix h3 a {
+  text-decoration: none;
+}
+.appendix .index {
+  columns: 1;
+  margin: 0;
+}
+#search-input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.3rem 0.5rem;
+  background: var(--box);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+}
+.tagcloud a {
+  margin-right: 0.4rem;
+  text-decoration: none;
+}
+
+.colophon {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 1rem 0;
+}
+.colophon .social a {
+  margin: 0 0.3rem;
+  font-size: 1.1rem;
+}
+
+/* the d20: a wandering monster */
+.d20 {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: 3.4rem;
+  height: 3.4rem;
+  border: none;
+  background: none;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 2.8rem;
+  padding: 0;
+  filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+  z-index: 10;
+}
+.d20 .fa-dice-d20 {
+  transition: transform 0.2s;
+}
+.d20:hover .fa-dice-d20 {
+  transform: rotate(-12deg) scale(1.08);
+}
+.d20 .rolled {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--caps);
+  font-size: 1.1rem;
+  color: var(--paper);
+  pointer-events: none;
+}
+.d20.rolling .fa-dice-d20 {
+  animation: tumble 0.9s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.d20.rolling .rolled {
+  animation: appear 0.9s;
+}
+@keyframes tumble {
+  from { transform: rotate(0) scale(1); }
+  50% { transform: rotate(540deg) scale(1.3); }
+  to { transform: rotate(720deg) scale(1); }
+}
+@keyframes appear {
+  0%, 70% { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* torchlight: a warm, slightly flickering glow at the edges */
+[scheme="dark"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 35%, transparent 45%, rgb(0 0 0 / 0.55) 100%),
+    radial-gradient(ellipse at 50% 0%, rgb(232 145 63 / 0.08), transparent 60%);
+  animation: flicker 4s infinite;
+  z-index: 5;
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  12% { opacity: 0.86; }
+  20% { opacity: 0.97; }
+  47% { opacity: 0.9; }
+  53% { opacity: 1; }
+  78% { opacity: 0.88; }
+}
+.art .flame {
+  animation: lick 1.6s ease-in-out infinite alternate;
+}
+@keyframes lick {
+  from { transform: scale(1, 1) skewX(0deg); }
+  50% { transform: scale(0.94, 1.05) skewX(3deg); }
+  to { transform: scale(1.04, 0.96) skewX(-2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [scheme="dark"] body::after, .art .flame, .d20.rolling .fa-dice-d20, .d20.rolling .rolled {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  html {
+    font-size: 17px;
+  }
+  bt-body {
+    padding: 0.5rem 0.4rem 5rem;
+  }
+  #wrapper > *, .appendix {
+    padding: 1rem;
+  }
+  .plate.small {
+    width: 6.5rem;
+  }
+}

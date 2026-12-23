@@ -16,7 +16,9 @@ comment: <script src="../theme.js" type="module" charset="utf-8"></script>
   margin: 1rem 0 2rem 0; }
 .bt-theme { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 8px; overflow: hidden; }
 .bt-theme img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: top;
-  margin: 0; padding: 0; border: 0; border-radius: 0; max-width: none; }
+  margin: 0; padding: 0; border: 0; border-radius: 0; max-width: none;
+  /* screenshots show the themes as they are -- so no theme's photo effects (dark mode gray, pen & ink, ...) */
+  filter: none !important; mix-blend-mode: normal !important; cursor: pointer !important; }
 .bt-theme div { padding: 0.8rem 1rem 1rem 1rem; }
 .bt-theme h3 { margin: 0 0 0.2rem 0; }
 .bt-theme p { margin: 0 0 0.6rem 0; width: auto; font-size: 0.95em; line-height: 1.45; }
@@ -102,6 +104,11 @@ To see *your* site in every theme, add a `preview/` page to it -- see [Docs](../
 <h3><a href="../preview/#cosmos">cosmos</a></h3>
 <p>A vector arcade game, in space: a parallax star field, a planet for every post, a radar search, high scores, & a lunar rover.</p>
 <small>blogtini's own -- <a href="../2026-11-cosmos-theme/">more</a></small></div></div>
+
+<div class="bt-theme"><a href="../preview/#runes-and-rambles"><img src="../img/themes/runes-and-rambles.jpg" alt="runes &amp; rambles" loading="lazy" onerror="this.remove()"></a><div>
+<h3><a href="../preview/#runes-and-rambles">runes &amp; rambles</a></h3>
+<p>An old-school dungeon module: a graph paper map made from your posts, stat blocks, photos as pen &amp; ink drawings, &amp; a d20 for a random post.</p>
+<small>blogtini's own</small></div></div>
 
 <div class="bt-theme"><a href="../preview/#grid"><img src="../img/themes/grid.jpg" alt="grid" loading="lazy" onerror="this.remove()"></a><div>
 <h3><a href="../preview/#grid">grid</a></h3>

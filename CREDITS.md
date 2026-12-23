@@ -31,6 +31,7 @@ All self-hosted (no font CDNs).
 | Courier Prime | librarian, dossier | SIL OFL 1.1 | `theme/librarian/fonts/LICENSE-courier-prime.txt` |
 | Special Elite | dossier | Apache 2.0 | `theme/dossier/fonts/LICENSE-special-elite.txt` |
 | Allerta Stencil | dossier | SIL OFL 1.1 | `theme/dossier/fonts/LICENSE-allerta-stencil.txt` |
+| IM Fell English (& SC), Uncial Antiqua | runes & rambles | SIL OFL 1.1 | `theme/runes-and-rambles/fonts/LICENSE-*.txt` |
 | Fira Code | terminal | SIL OFL 1.1 | `theme/terminal/assets/fonts/LICENSE-fira-code.txt` |
 
 

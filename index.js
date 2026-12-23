@@ -48,7 +48,7 @@ const filter_post = (state.is_homepage
 
 /**
  * The themes shipped alongside this `index.js` (dirs under `theme/`) -- eg: for a theme's theme picker.
- * Picker links show them w/ spaces, eg: 'future imperfect' -- and map back w/ dashes.
+ * Picker links show them via `theme_name()`, eg: 'future imperfect', 'runes & rambles' -- and map back w/ it, too.
  */
 const THEMES = [
   'future-imperfect',
@@ -65,8 +65,15 @@ const THEMES = [
   'terminal',
   'dossier',
   'cosmos',
+  'runes-and-rambles',
   'grid',
 ]
+
+/**
+ * A theme's name, to show people, eg: 'runes-and-rambles' => 'runes & rambles'.  (js/preview.js has a copy)
+ * @param {string} theme
+ */
+const theme_name = (theme) => theme.replace(/-and-/g, ' & ').replace(/-/g, ' ')
 
 // in the theme previewer (`preview/`), its iframe is named for the theme to show, eg: 'bt-preview:librarian'
 const PREVIEW_PREFIX = 'bt-preview:'
@@ -906,7 +913,7 @@ function add_interactivity() {
 
     evt.preventDefault()
     const theme = link
-      ? link.textContent.trim().replace(/\s+/g, '-').replace(/[^a-z0-9-]/gi, '')
+      ? THEMES.find((e) => theme_name(e) === link.textContent.trim().replace(/\s+/g, ' ').toLowerCase())
       : try_link.getAttribute('href').replace(/^#theme=/, '')
     if (!theme || !THEMES.includes(theme))
       return
@@ -1130,6 +1137,7 @@ export {
   reveal,
   btbody_root,
   THEMES,
+  theme_name,
   all_posts,
   word_count,
   reading_time,

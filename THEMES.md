@@ -44,7 +44,8 @@ The theme defines those custom elements, and so decides what the page looks like
   box like a post's; hyperspace: a band) or hide it, if the theme titles its posts itself (librarian's
   "Card catalog", editorial & helios' "Posts", strata's "Recent Posts", strongly typed's "Latest from ...").
 - blogtini looks for these ids in `<bt-body>` (its shadow root, or itself for a light DOM theme -- see `btbody_root()`):
-  - `#theme-menu a` -- theme picker links.  The link text maps to the theme dir, eg: `future imperfect` => `future-imperfect`.
+  - `#theme-menu a` -- theme picker links.  The link text maps to the theme dir, eg: `future imperfect` => `future-imperfect`,
+    `runes & rambles` => `runes-and-rambles` -- write it w/ `theme_name()` (from `index.js`).  (2026-12-23)
     (`.theme-menu a`, too -- for a 2nd picker, eg: in a phone width nav panel, since ids must be unique)
   - `#search-input` and `#search-results` -- the sitewide search box (optional)
 
@@ -76,6 +77,7 @@ Two styles so far:
 | `terminal` | plain custom elements, light DOM | panr's Hugo Terminal theme's original css, as is |
 | `dossier` | plain custom elements, light DOM | our own: classified case files |
 | `cosmos` | plain custom elements, light DOM | our own: a vector arcade game, in space -- all svg, no images or webfonts |
+| `runes-and-rambles` | plain custom elements, light DOM | our own: an old-school dungeon module -- a map made from the posts, pen & ink |
 
 `theme/html5up/` (not a theme) has what the light DOM HTML5 UP ports share -- one copy, so the browser
 fetches it once, eg: while flipping thru themes w/ the picker:
@@ -105,6 +107,8 @@ The question is: who owns the page-wide css?
 
 - `<bt-comments>` is the model widget: lit & shadow DOM, used by every light DOM theme, restyled per theme via
   its `::part()`s (librarian does).  New widgets: expose `::part()`s or css custom properties for theming.
+  Its form's placeholders: `comments(post, { name, website, email, message })` (`shared.js`) sets its `labels`
+  attribute -- eg: runes & rambles' "Thy Name", "Thine Email".  (2026-12-22)
 - Lit in light DOM: `createRenderRoot() { return this }` -- no shadow root, so the page's css styles it.
   (No `static styles` then -- those need a shadow root.  No `<slot>`s either.)
 - Next widget candidates, from `html5up/shared.js`'s html-string helpers: tag cloud, search box & results,
@@ -558,6 +562,52 @@ Mapping:
 - [ ] check by eye: phone widths, Safari & Firefox (svg filters, `<use>` twinkles), amber & cyan
 - [ ] a picture alone in its paragraph: a viewscreen, too?
 - [ ] the rover could hop a crater now & then
+
+
+## Runes & Rambles
+Our own theme (2026-12-22): an old-school dungeon module -- black ink on paper, a blue graph paper map inside the
+cover, a numbered key to its rooms, pen & ink drawings in the margins.  Its own art & words: no game's.
+Built like librarian, dossier & cosmos: light DOM, `shared.js` helpers.  Fonts (OFL, in `fonts/`): IM Fell English
+(& SC) for text & headings, Uncial Antiqua for titles & drop caps.
+- `map.js` -- the dungeon map: pure (no DOM, no blogtini), so it runs anywhere.  Seeded by the posts' urls: the
+  same map each visit
+- `art.js` -- the line art, drawn in code: a castle wall w/ archers (the cover), a turret, a corridor w/ something
+  in it coming your way, a torch, a door.  And the shared svg defs: crosshatch patterns, the map's graph paper, &
+  the ink filter.  More art (eg: pen drawings, traced to svg): add to `ART`
+
+Mapping:
+- each list of posts is a dungeon level: "Level 1" (& "The #pie caverns", "The lands of baking", for tags &
+  categories), its map -- each post a numbered room (a link to it), joined in order by corridors, a loop or two,
+  the entrance from the top, stairs (a link) to the next level down & up -- "One square = 10 feet".  The classic
+  maps' symbols, w/ a legend of those it has (2026-12-23): doors (wherever a corridor meets a room), a secret door
+  (S) to a hidden alcove (a link to an older post, deeper down -- the same one each visit), & symbols that say
+  something about a post: a statue (2+ pictures, featured incl.), pillars (1000+ words), a trap door ("something
+  stirs below": it has comments -- one fetch of `comments.json`, if comments are on), a fountain (the newest post).
+  (Their random picks come after the rooms' & corridors': so adding symbols didn't move any room.)  Then the "Key":
+  each post's area: its number & title, a stat block, its picture (small, pen & ink) & its opening as a boxed
+  "read aloud" text.  Area numbers run on across levels (page 2's start at 11)
+- a post: its title (uncial), its stat block -- encountered (date), scribe (author), reading (its reading time, in
+  rounds: a minute each), hit points (its words), alignment (categories), treasure (tags) -- its opening paragraph
+  in a read aloud box w/ an uncial drop cap, the featured image as a plate, a pen & ink drawing in the margin
+  (wide screens; else a tailpiece -- picked from its url), "Here ends the ramble", comments
+- pictures: pen & ink drawings -- the svg filter `#rr-ink`: gray, brighter, a little noise, then each pixel black
+  or white (a stipple).  Hover -- or tap, on a touch screen -- for the real photo
+- a d20, bottom right: a wandering monster -- roll it (it tumbles, shows a roll) & off to a random post
+- tags: a random encounter table -- the smallest die that covers them (d4 ... d20, else d100), "No. appearing";
+  categories: "The lands"
+- prior & next: "Stairs up / down, to level N" (pages), "Retreat to / Onward to" (posts)
+- "Appendix" (every page): "Consult the oracle" (search), "Random encounters" (tags), "The lands" (categories),
+  "Other modules" (theme picker); contact: "Send a raven".  Forms (comments & contact) speak the old way: "Thy Name",
+  "Thy Website", "Thine Email" (thine before a vowel), "Thy Message"
+- the homepage's own text: the "Introduction"; the cover: "Module TK1" (the site title's initials), the title,
+  "An adventure in writing, for character levels 1 -- ∞", the castle
+- dark: by torchlight -- warm ink on dark paper, a navy map, a slightly flickering glow at the edges.
+  `prefers-reduced-motion`: no flicker, flames or tumbling die
+
+### TODO / FIXME
+- [ ] art from Tracey's sibs (pen drawings -> svg): a hero, back to the corner, sword up; a dragon; archers
+- [ ] check by eye: phone widths, torchlight, the ink filter in Safari & Firefox, the map's numbers' font
+- [ ] the map: a room shape or two beyond rectangles & octagons (a cave?  a round tower room?)
 
 
 ## HTML5 UP ports: shared TODO / FIXME

@@ -19,14 +19,22 @@ function comments_parse(text) {
 
 /*
   A light DOM theme can restyle the comments w/ CSS `::part()`s (eg: librarian):
-  `comments` (the whole box), `heading` (its h2s), `say-something` (the form's h2)
+  `comments` (the whole box), `heading` (its h2s), `say-something` (the form's h2).
+  And reword the form's placeholders w/ a `labels` attribute (JSON) -- any of `name`, `website`, `email`, `message`,
+  eg: `labels='{"email": "Thine Email"}'` (runes & rambles).  (2026-12-22)
 */
 customElements.define('bt-comments', class extends LitElement {
   static get properties() {
     return {
       entryid: { type: String },
       comments: { type: Object },
+      labels: { type: Object },
     }
+  }
+
+  /** Returns a form placeholder: the theme's (`labels`), else ours */
+  label(key, fallback) {
+    return this.labels?.[key] ?? fallback
   }
 
   render() {
@@ -49,10 +57,10 @@ customElements.define('bt-comments', class extends LitElement {
         <input type="hidden" name="options[entryId]" value="${this.entryid}">
         <input type="hidden" name="fields[replyID]"  value="">
 
-        <input required="" name="fields[name]" type="text" placeholder="Your Name">
-        <input name="fields[website]" type="text" placeholder="Your Website">
-        <input required="" name="fields[email]" type="email" placeholder="Your Email">
-        <textarea required="" name="fields[body]" placeholder="Your Message" rows="10"></textarea>
+        <input required="" name="fields[name]" type="text" placeholder="${this.label('name', 'Your Name')}">
+        <input name="fields[website]" type="text" placeholder="${this.label('website', 'Your Website')}">
+        <input required="" name="fields[email]" type="email" placeholder="${this.label('email', 'Your Email')}">
+        <textarea required="" name="fields[body]" placeholder="${this.label('message', 'Your Message')}" rows="10"></textarea>
 
         <div class="submit-notice">
           <strong class="submit-notice-text submit-success hidden">Thanks for your comment! It will be shown on the site once it has been approved.</strong>
@@ -327,3 +335,5 @@ customElements.define('bt-comments', class extends LitElement {
 `,
   ]
 })
+
+export { comments_parse }
