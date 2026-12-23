@@ -58,7 +58,6 @@
   --map-floor: #e6dcc2;
   --map-grid: #8a9fbf;
   --map-lit: #ffcf70;
-  --ink-blend: screen;
 }
 
 html {
@@ -419,8 +418,10 @@ img.ink {
   transition: filter 0.3s;
   cursor: zoom-in;
 }
+/* by torchlight: still dark ink, on a lit, warm sheet -- like the map.  (Inverted, they read as negatives) */
 [scheme="dark"] img.ink {
-  filter: url(#rr-ink) invert(0.88) sepia(0.3);
+  filter: url(#rr-ink) sepia(0.35) brightness(0.88);
+  mix-blend-mode: normal;
 }
 img.ink:hover, img.ink.unveiled {
   filter: none;

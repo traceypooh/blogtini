@@ -172,7 +172,7 @@ function appendix(categories, tags) {
       ? `
     <div class="box search">
       <h3>Consult the oracle</h3>
-      <input type="text" id="search-input" placeholder="Ask the oracle&hellip;" autocomplete="off" spellcheck="false">
+      <input type="text" id="search-input" placeholder="Search the runes&hellip;" autocomplete="off" spellcheck="false">
       <div id="search-results"></div>
     </div>`
       : '',
