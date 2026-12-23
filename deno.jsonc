@@ -1,17 +1,35 @@
 {
   "nodeModulesDir": "auto",
   "tasks": {
-    "test": "deno test --no-lock --allow-import=esm.archive.org:443 --allow-read --allow-write --allow-run test/",
+    "test": {
+      "description": "unit & build tests (test/*.test.js).  takes seconds",
+      "command": "deno test --no-lock --allow-import=esm.archive.org:443 --allow-read --allow-write --allow-run test/",
+    },
 
-    "test:themes": "deno run --no-lock -A test/themes.js",
+    "test:themes": {
+      "description": "every theme, every kind of page, in headless Chrome.  screenshots in test/out/index.html",
+      "command": "deno run --no-lock -A test/themes.js",
+    },
 
-    "test:cls": "deno run --no-lock -A test/cls.js",
+    "test:cls": {
+      "description": "every theme's layout shift (CLS) w/ images arriving late & what moved",
+      "command": "deno run --no-lock -A test/cls.js",
+    },
 
-    "vendor": "deno run --no-lock --allow-read=. --allow-write=. --allow-run=deno bin/vendor.js --skip=/gh/traceypooh/blogtini@",
+    "vendor": {
+      "description": "fetch all 3rd party JS deps into vendor/ subdir & create an import map",
+      "command": "deno run --no-lock --allow-read=. --allow-write=. --allow-run=deno bin/vendor.js --skip=/gh/traceypooh/blogtini@",
+    },
 
-    "vendor:inject": "deno task vendor --inject", // try this before a plane trip :)
+    "vendor:inject": {
+      "description": "insert vendor import map into html files.  try this before a plane trip :)",
+      "command": "deno task vendor --inject",
+    },
 
-    "vendor:uninject": "deno task vendor --uninject", // try this after have wifi again
+    "vendor:uninject": {
+      "description": "remove vendor import map from html files.  try this after have wifi again",
+      "command": "deno task vendor --uninject",
+    },
   },
   "lint": {
     "rules": {
@@ -19,7 +37,7 @@
       "exclude": [
         "no-import-prefix",
         "no-unversioned-import"
-      ]
-    }
-  }
+      ],
+    },
+  },
 }
