@@ -89,6 +89,15 @@
 #bg
 #bh
 #bi
+{
+  "path": "2024-07-blogtini-seo",
+  "body": "Prepending a tiny static `<head>` with `og:image` and `BlogPosting` JSON-LD right above the Markdown frontmatter is a really clean solution—especially because iMessage/RCS, Slack, and Discord link unfurlers never execute `<script type=\"module\">` before scraping OpenGraph tags. One practical quirk we hit with messaging-app card unfurlers: specifying `og:image:width` and `og:image:height` prevents first-share blank cards while the crawler caches the image, and if a post ever embeds `og:video` / inline `.mp4` demos, shifting the MP4 `moov` atom to the front (`-movflags +faststart` at `H.264 CRF 23`) keeps mobile previews from timing out (Disclosure: I work on VideoEnhancer — we documented our messaging-gateway & upload preview tests in our [video sharing & compression benchmark](https://videoenhancer.app/blog/fix-video-blurry-after-sending-or-uploading)).",
+  "date": "2026-12-30T14:20:02.812Z",
+  "id": "1a3b6870-045c-11f2-9fbe-5d027b289dac",
+  "name": "Junwei",
+  "website": "https://videoenhancer.app",
+  "identity": "06eddb3d111c2627e8d5e7f9eb5d4906"
+},
 #bj
 #bk
 #bl
